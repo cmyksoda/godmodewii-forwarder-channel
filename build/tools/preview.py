@@ -61,7 +61,7 @@ def main():
     logo.save(root / "banner/logo.png")
 
     frames = I.tunnel_frames()
-    parts = (I.logo_image(), I.list_image(), [I.strip(d, art.WHITE, art.TEAL) for d in art.DRIVES],
+    parts = (art.icon_logo(), I.list_image(), [I.strip(d, art.WHITE, art.TEAL) for d in art.DRIVES],
              I.strip("GodModeWii", art.WHITE, art.NAVY, I.HEAD_H, I.HEAD_TEXT_Y))
     icon_frame(I.MARQUEE_END // 2, frames, *parts).convert("RGB").save(root / "icon/icon.png")
 

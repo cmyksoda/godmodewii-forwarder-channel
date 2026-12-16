@@ -69,7 +69,7 @@ GodModeWii can also change your NAND, which can brick a console. Read the brick 
 | `banner/` | one finished banner frame, and the outlined logo |
 | `build/` | the Python toolchain that rebuilds everything |
 | `forwarder/` | source for the forwarder, which shows GodModeWii's logo as its loading screen |
-| `icon/` | GodModeWii's Homebrew Channel icon (the source of the icon lettering), and one finished icon frame |
+| `icon/` | one finished icon frame |
 | `layout/` | the banner and icon layouts and animations from the built WAD, with their Benzin XML |
 | `preview/` | the icon animation as GIFs and the banner as stills, captured on the real Wii Menu |
 | `splash/` | a render of the forwarder's loading screen |
@@ -82,7 +82,7 @@ GodModeWii can also change your NAND, which can brick a console. Read the brick 
 ### App forwarded to
 
 - [**GodModeWii**](https://github.com/quatric/GodModeWii) by **quatric** & **cmyksoda**, a text-mode file manager in the style of [GodMode9](https://github.com/d0k3/GodMode9) by **d0k3**.
-- The splash lettering and the Homebrew Channel icon lettering are GodModeWii's.
+- The splash lettering is GodModeWii's.
 
 ### Channel base
 

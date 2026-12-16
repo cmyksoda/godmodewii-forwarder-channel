@@ -82,16 +82,6 @@ def strip(text, fg, bg, height=ROW, text_y=0):
     return im
 
 
-def logo_image():
-    lettering = art.hbc_lettering(2)
-    box = Image.new("RGBA", (lettering.width + 8, lettering.height + 8), (0, 0, 0, 255))
-    box.alpha_composite(lettering, (4, 4))
-    rgba = np.array(box)
-    lit = rgba[..., 1] >= 128
-    rgba[..., :3] = np.where(lit[..., None], (0, 239, 255), (0, 0, 0))
-    return Image.fromarray(rgba)
-
-
 # One blank row under the last drive: scrolled to the end, the list would otherwise stop 8 px short
 # of the icon's bottom edge and let the tunnel show through.
 LIST_ROWS = len(art.DRIVES) + 1
@@ -192,7 +182,7 @@ def donor_icon():
 def main():
     arc = donor_icon()
     frames = tunnel_frames()
-    logo, lst = logo_image(), list_image()
+    logo, lst = art.icon_logo(), list_image()
     bars = [strip(d, art.WHITE, art.TEAL) for d in art.DRIVES]
     head = strip("GodModeWii", art.WHITE, art.NAVY, HEAD_H, HEAD_TEXT_Y)
     foot = Image.new("RGBA", (C.ICON_W, C.ICON_H - FOOT_Y), (0, 0, 0, 255))

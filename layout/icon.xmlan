@@ -42,22 +42,22 @@
 						<entry type1="0" type2="X Translation">
 							<triplet>
 								<frame>0.000000000000000</frame>
-								<value>218.000000000000000</value>
-								<blend>-1.614814814814815</blend>
+								<value>209.500000000000000</value>
+								<blend>-1.551851851851852</blend>
 							</triplet>
 							<triplet>
 								<frame>270.000000000000000</frame>
-								<value>-218.000000000000000</value>
-								<blend>-1.614814814814815</blend>
+								<value>-209.500000000000000</value>
+								<blend>-1.551851851851852</blend>
 							</triplet>
 							<triplet>
 								<frame>271.000000000000000</frame>
-								<value>-218.000000000000000</value>
+								<value>-209.500000000000000</value>
 								<blend>0.000000000000000</blend>
 							</triplet>
 							<triplet>
 								<frame>599.000000000000000</frame>
-								<value>-218.000000000000000</value>
+								<value>-209.500000000000000</value>
 								<blend>0.000000000000000</blend>
 							</triplet>
 						</entry>

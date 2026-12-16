@@ -56,7 +56,7 @@ Looks for     sd:/apps/GodModeWii/boot.dol, then boot.elf; then the same two on 
 | part | source | result |
 |---|---|---|
 | banner | `build/tools/tunnel.py`, `build/tools/art.py`, the FCE Ultra GX banner | 168,192 B uncompressed |
-| icon | `build/tools/tunnel.py`, `icon/hbc-icon.png`, the FCE Ultra GX icon | 73,632 B uncompressed |
+| icon | `build/tools/tunnel.py`, `build/tools/art.py`, the FCE Ultra GX icon | 73,632 B uncompressed |
 | sound | `audio/kebab-loop.wav` | 295,048 B |
 | forwarder | `forwarder/main.c`, `forwarder/stub.S` | 311,776 B |
 
@@ -138,7 +138,7 @@ FCE Ultra GX's icon has four pictures. They are reused in draw order, and one pi
 | picture | becomes | animated by |
 |---|---|---|
 | `BackgroundPicture` | hidden; its two copies `Tunnel00Picture` and `Tunnel01Picture` (added) draw the tunnel as 2 tiles of 44×24 cells of 2×4 units, with the same tile material | `RLTP`, 30 frames at 12 per second, repeating every 2.5 s |
-| `Goomba00Picture` | the logo, GodModeWii's Homebrew Channel lettering at 2× on a black box | `RLPA` X translation, right to left over 4.5 s |
+| `Goomba00Picture` | the logo, the splash lettering redrawn at half size on a black backing like the banner's | `RLPA` X translation, right to left over 4.5 s |
 | `Mario00Picture` | the drive list, six rows in gray on black | `RLPA` Y steps (the list scrolls once the cursor passes row 4), `RLVC` alpha |
 | `Logo00Picture` | the teal cursor bar, one CI4 texture per row with that drive in white | `RLTP` per row, `RLPA` Y steps, `RLVC` alpha |
 | `HeaderPicture` (added) | the navy title bar with "GodModeWii" | `RLVC` alpha |
@@ -158,8 +158,15 @@ frames, the cursor moves down one row every 36 frames from SD to KEYS (never bac
 and on KEYS, and the list fades out over the last 30 frames, back to the tunnel. The tunnel's 2.5 s period
 divides the 10 s loop, so it never jumps.
 
+The icon's logo is the splash lettering at half the banner's size. Halving the console font's glyphs blurs them,
+so `cell_mask()` in `build/tools/art.py` redraws each ASCII character in a 4×8 cell as 1-pixel strokes
+(`_` along the bottom, `|` down the middle, `/` and `\` corner to corner), joins every loose stroke end to the
+nearest other stroke within a cell's width so each letter's outline closes, then doubles every stroke to 2 pixels
+tall, since an interlaced TV flickers 1-pixel lines. The black backing is the banner's with an 8-pixel closing
+and a 4-pixel cut-corner outline.
+
 **The icon size cap bricks.** `icon.bin` must decompress to at most `0x19000` bytes; over it, the System Menu
-crashes right after the Health and Safety screen. This icon is 73,632 bytes, 72% of the cap.
+crashes right after the Health and Safety screen. This icon is 74,304 bytes, 73% of the cap.
 
 ## Sound
 
@@ -221,7 +228,7 @@ loader doesn't run on a Wii or in Dolphin, which starts channels the Wii's way.
 
 | part | bytes (decompressed) | limit |
 |---|---|---|
-| `icon.bin` | 73,632 | **102,400 hard cap** (72%) |
+| `icon.bin` | 74,304 | **102,400 hard cap** (73%) |
 | `banner.bin` | 168,192 | 600,000 self-imposed share (28%) |
 | `sound.bin` | 295,048 | |
 
